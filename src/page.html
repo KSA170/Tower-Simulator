@@ -1,0 +1,62 @@
+<div id="app">
+  <canvas id="scene-canvas"></canvas>
+
+  <div id="topbar" class="panel">
+    <div class="title">🏗️ Tower Simulator <span>· build it up, knock it down</span></div>
+    <div class="divider"></div>
+    <div class="stats"><span id="stat-blocks">0 blocks</span> · <span id="stat-height">0.0 m</span></div>
+    <div class="divider"></div>
+    <button class="iconbtn" id="btn-undo" title="Remove last placed block">↩ Undo</button>
+    <button class="iconbtn warn" id="btn-clear-blocks" title="Remove all blocks">🧱 Clear</button>
+    <button class="iconbtn warn" id="btn-clear-stuff" title="Remove thrown objects &amp; debris">🧹 Debris</button>
+    <button class="iconbtn" id="btn-mute" title="Toggle sound">🔊</button>
+    <button class="iconbtn" id="btn-help" title="How to play">?</button>
+  </div>
+
+  <div id="blocks-panel" class="panel">
+    <h2>Blocks — drag onto platform</h2>
+    <div id="block-grid"></div>
+    <div class="ctrl">
+      <label>Block weight <output id="weight-label">Wood · 600 kg/m³</output></label>
+      <input type="range" id="weight-slider" min="0" max="100" value="42" />
+      <button class="minibtn" id="btn-apply-weight">apply to existing blocks</button>
+    </div>
+    <div class="ctrl">
+      <label>Colour</label>
+      <div id="swatches"></div>
+    </div>
+    <div class="ctrl">
+      <label>Platform size <output id="platform-label">6.0 m</output></label>
+      <input type="range" id="platform-slider" min="2" max="12" step="0.5" value="6" />
+    </div>
+  </div>
+
+  <div id="arsenal-panel" class="panel">
+    <h2>Arsenal — click scene to use</h2>
+    <div id="arsenal-scroll"></div>
+  </div>
+
+  <div id="bottombar">
+    <div id="charge-wrap"><div id="charge-fill"></div></div>
+    <div id="tool-chip">
+      <span id="tc-label"></span>
+      <span class="tc-hint" id="tc-hint"></span>
+      <button id="tc-close" title="Back to camera (Esc)">✕</button>
+    </div>
+    <div id="hintline">drag to orbit · scroll to zoom · right-drag to pan</div>
+  </div>
+
+  <div id="help-card" class="panel">
+    <h1>🏗️ Tower Simulator</h1>
+    <div class="sub">A physics sandbox. Build a tower, then try to keep it standing.</div>
+    <ul>
+      <li><span class="em">🧱</span><span><b>Drag blocks</b> from the left panel onto the grey platform. Scroll or press <kbd>R</kbd> while dragging to rotate.</span></li>
+      <li><span class="em">🎥</span><span><b>Drag</b> to orbit the camera, <b>scroll</b> to zoom, <b>right-drag</b> to pan.</span></li>
+      <li><span class="em">🚀</span><span>Pick anything from the <b>arsenal</b> on the right, then <b>click the scene</b> to use it. <b>Hold</b> to charge it up. <kbd>Esc</kbd> puts it away.</span></li>
+      <li><span class="em">⚖️</span><span>Sliders set the <b>weight</b> of new blocks and the <b>platform size</b>. Heavy towers are stable — until they aren't.</span></li>
+    </ul>
+    <button class="go" id="btn-start">Start building</button>
+  </div>
+
+  <div id="whiteout"></div>
+</div>
